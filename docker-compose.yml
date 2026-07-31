@@ -1,0 +1,19 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: wx-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - ./data/redis:/data
+
+  docker-wx:
+    build: .
+    container_name: docker-wx
+    restart: unless-stopped
+    ports:
+      - "8057:8057"
+    depends_on:
+      - redis
+    command: >
+      /bin/sh -c "sed -i 's|redislink = 127.0.0.1:6379|redislink = redis:6379|' /app/conf/app.conf && /app/main"
