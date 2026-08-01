@@ -102,18 +102,19 @@ func GetQRCODEMac(Data GetQRReq) models.ResponseResult2 {
 		}
 
 		//保存redis
-		err := comm.CreateLoginData(comm.LoginData{
-			Uuid:          getloginQRRes.GetUuid(),
-			Aeskey:        aeskey,
-			NotifyKey:     getloginQRRes.GetNotifyKey().GetBuffer(),
-			Deviceid_str:  deviceid,
-			Deviceid_byte: devicelIdByte,
-			DeviceName:    Data.DeviceName,
-			ClientVersion: Algorithm.MacVersion,
-			Cooike:        ph1.Cookies,
-			Proxy:         Data.Proxy,
-			MmtlsKey:      MmtlsClient,
-			DeviceToken:   DeviceToken,
+			err := comm.CreateLoginData(comm.LoginData{
+				Uuid:          getloginQRRes.GetUuid(),
+				Aeskey:        aeskey,
+				NotifyKey:     getloginQRRes.GetNotifyKey().GetBuffer(),
+				Deviceid_str:  deviceid,
+				Deviceid_byte: devicelIdByte,
+				DeviceName:    Data.DeviceName,
+				DeviceType:    Algorithm.MacDeviceType,
+				ClientVersion: Algorithm.MacVersion,
+				Cooike:        ph1.Cookies,
+				Proxy:         Data.Proxy,
+				MmtlsKey:      MmtlsClient,
+				DeviceToken:   DeviceToken,
 		}, "", 300)
 
 		if err == nil {
